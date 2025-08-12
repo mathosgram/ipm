@@ -1,13 +1,13 @@
 {
-  "name": "poml",
-  "publisher": "poml-team",
-  "displayName": "POML",
-  "description": "Prompt Orchestration Markup Language",
+  "name": "ipm",
+  "publisher": "imoogle-team",
+  "displayName": "IPM",
+  "description": "Imoogle Prompt Markup",
   "repository": {
     "type": "git",
-    "url": "https://github.com/microsoft/poml"
+    "url": "https://github.com/imoogle/ipm"
   },
-  "icon": "media/icon/poml-icon-128.png",
+  "icon": "media/icon/ipm-icon-128.png",
   "version": "0.0.7",
   "engines": {
     "vscode": "^1.95.0"
@@ -16,233 +16,233 @@
     "Other"
   ],
   "activationEvents": [
-    "onWebviewPanel:poml.preview",
-    "onChatParticipant:poml.runner"
+    "onWebviewPanel:ipm.preview",
+    "onChatParticipant:ipm.runner"
   ],
   "main": "./dist/extension.js",
   "contributes": {
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "poml",
-          "title": "POML",
-          "icon": "./media/icon/poml-icon-16.svg"
+          "id": "ipm",
+          "title": "IPM",
+          "icon": "./media/icon/ipm-icon-16.svg"
         }
       ]
     },
     "views": {
-      "poml": [
+      "ipm": [
         {
-          "id": "pomlPromptGallery",
+          "id": "ipmPromptGallery",
           "name": "Prompt Gallery"
         }
       ]
     },
     "languages": [
       {
-        "id": "poml",
+        "id": "ipm",
         "aliases": [
-          "POML",
-          "poml"
+          "IPM",
+          "ipm"
         ],
         "extensions": [
-          ".poml"
+          ".ipm"
         ],
         "configuration": "./language-configuration.json",
         "icon": {
-          "light": "./media/icon/poml-icon-16.svg",
-          "dark": "./media/icon/poml-icon-16.svg"
+          "light": "./media/icon/ipm-icon-16.svg",
+          "dark": "./media/icon/ipm-icon-16.svg"
         }
       }
     ],
     "grammars": [
       {
-        "language": "poml",
-        "scopeName": "source.poml",
-        "path": "./poml.tmLanguage.json"
+        "language": "ipm",
+        "scopeName": "source.ipm",
+        "path": "./ipm.tmLanguage.json"
       }
     ],
     "configurationDefaults": {
-      "[poml]": {
+      "[ipm]": {
         "editor.wordWrap": "on",
         "editor.indentSize": 2
       }
     },
     "commands": [
       {
-        "command": "poml.test",
+        "command": "ipm.test",
         "title": "Test current prompt on Chat Models",
-        "category": "POML",
+        "category": "IPM",
         "icon": "$(play)"
       },
       {
-        "command": "poml.testNonChat",
+        "command": "ipm.testNonChat",
         "title": "Test current prompt on Text Completion Models",
-        "category": "POML",
+        "category": "IPM",
         "icon": "$(play)"
       },
       {
-        "command": "poml.testRerun",
+        "command": "ipm.testRerun",
         "title": "Clear output and rerun last test",
-        "category": "POML",
+        "category": "IPM",
         "icon": "$(refresh)"
       },
       {
-        "command": "poml.testAbort",
+        "command": "ipm.testAbort",
         "title": "Abort current prompt test",
-        "category": "POML",
+        "category": "IPM",
         "icon": "$(stop)"
       },
       {
-        "command": "poml.showPreview",
-        "title": "Open POML Preview",
-        "category": "POML",
+        "command": "ipm.showPreview",
+        "title": "Open IPM Preview",
+        "category": "IPM",
         "icon": {
           "light": "./media/icon/preview.svg",
           "dark": "./media/icon/preview-inverse.svg"
         }
       },
       {
-        "command": "poml.showPreviewToSide",
-        "title": "Open POML Preview to the Side",
-        "category": "POML",
+        "command": "ipm.showPreviewToSide",
+        "title": "Open IPM Preview to the Side",
+        "category": "IPM",
         "icon": {
           "light": "./media/icon/preview-right-pane-16x.svg",
           "dark": "./media/icon/preview-right-pane-16x-inverse.svg"
         }
       },
       {
-        "command": "poml.showLockedPreviewToSide",
-        "title": "Open Locked POML Preview",
-        "category": "POML",
+        "command": "ipm.showLockedPreviewToSide",
+        "title": "Open Locked IPM Preview",
+        "category": "IPM",
         "icon": {
           "light": "./media/icon/preview-right-pane-16x.svg",
           "dark": "./media/icon/preview-right-pane-16x-inverse.svg"
         }
       },
       {
-        "command": "poml.showSource",
+        "command": "ipm.showSource",
         "title": "Show Source File",
-        "category": "POML",
+        "category": "IPM",
         "icon": {
           "light": "./media/icon/view-source.svg",
           "dark": "./media/icon/view-source-inverse.svg"
         }
       },
       {
-        "command": "poml.addContextFile",
+        "command": "ipm.addContextFile",
         "title": "Add Context File",
-        "category": "POML"
+        "category": "IPM"
       },
       {
-        "command": "poml.addStylesheetFile",
+        "command": "ipm.addStylesheetFile",
         "title": "Add Stylesheet File",
-        "category": "POML"
+        "category": "IPM"
       },
       {
-        "command": "poml.removeContextFile",
+        "command": "ipm.removeContextFile",
         "title": "Remove Context File",
-        "category": "POML"
+        "category": "IPM"
       },
       {
-        "command": "poml.removeStylesheetFile",
+        "command": "ipm.removeStylesheetFile",
         "title": "Remove Stylesheet File",
-        "category": "POML"
+        "category": "IPM"
       },
       {
-        "command": "poml.telemetry.completion",
+        "command": "ipm.telemetry.completion",
         "title": "Telemetry: Completion",
-        "category": "POML"
+        "category": "IPM"
       },
       {
-        "command": "poml.gallery.addPrompt",
+        "command": "ipm.gallery.addPrompt",
         "title": "Add Prompt",
-        "category": "POML",
+        "category": "IPM",
         "icon": "$(plus)"
       },
       {
-        "command": "poml.gallery.deletePrompt",
+        "command": "ipm.gallery.deletePrompt",
         "title": "Delete Prompt",
-        "category": "POML",
+        "category": "IPM",
         "icon": "$(trashcan)"
       },
       {
-        "command": "poml.gallery.editPrompt",
+        "command": "ipm.gallery.editPrompt",
         "title": "Edit Prompt",
-        "category": "POML",
+        "category": "IPM",
         "icon": "$(pencil)"
       }
     ],
     "chatParticipants": [
       {
-        "id": "poml.runner",
-        "fullName": "POML",
-        "name": "poml",
-        "description": "Run a POML chat"
+        "id": "ipm.runner",
+        "fullName": "IPM",
+        "name": "ipm",
+        "description": "Run an IPM chat"
       }
     ],
     "menus": {
       "editor/title": [
         {
-          "command": "poml.showPreviewToSide",
-          "when": "editorLangId == poml",
-          "alt": "poml.showPreview",
+          "command": "ipm.showPreviewToSide",
+          "when": "editorLangId == ipm",
+          "alt": "ipm.showPreview",
           "group": "navigation"
         },
         {
-          "command": "poml.showSource",
-          "when": "pomlPreviewFocus",
+          "command": "ipm.showSource",
+          "when": "ipmPreviewFocus",
           "group": "navigation"
         }
       ],
       "view/title": [
         {
-          "command": "poml.gallery.addPrompt",
-          "when": "view == pomlPromptGallery",
+          "command": "ipm.gallery.addPrompt",
+          "when": "view == ipmPromptGallery",
           "group": "navigation"
         }
       ],
       "view/item/context": [
         {
-          "command": "poml.gallery.deletePrompt",
-          "when": "view == pomlPromptGallery && viewItem == pomlPrompt.user",
+          "command": "ipm.gallery.deletePrompt",
+          "when": "view == ipmPromptGallery && viewItem == ipmPrompt.user",
           "group": "inline"
         },
         {
-          "command": "poml.gallery.editPrompt",
-          "when": "view == pomlPromptGallery && viewItem == pomlPrompt.user",
+          "command": "ipm.gallery.editPrompt",
+          "when": "view == ipmPromptGallery && viewItem == ipmPrompt.user",
           "group": "inline"
         }
       ],
       "editor/title/run": [
         {
-          "command": "poml.test",
+          "command": "ipm.test",
           "group": "navigation@0",
-          "when": "editorLangId == poml"
+          "when": "editorLangId == ipm"
         },
         {
-          "command": "poml.testNonChat",
+          "command": "ipm.testNonChat",
           "group": "navigation@1",
-          "when": "editorLangId == poml"
+          "when": "editorLangId == ipm"
         },
         {
-          "command": "poml.testRerun",
+          "command": "ipm.testRerun",
           "group": "navigation@2",
-          "when": "editorLangId == poml"
+          "when": "editorLangId == ipm"
         },
         {
-          "command": "poml.testAbort",
+          "command": "ipm.testAbort",
           "group": "navigation@3",
-          "when": "editorLangId == poml"
+          "when": "editorLangId == ipm"
         }
       ]
     },
     "configuration": {
       "type": "object",
-      "title": "POML",
+      "title": "IPM",
       "order": 20,
       "properties": {
-        "poml.languageModel.provider": {
+        "ipm.languageModel.provider": {
           "type": "string",
           "description": "Language Model Provider",
           "enum": [
@@ -260,13 +260,13 @@
           "default": "openai",
           "markdownDescription": "The language model provider to send your prompt to."
         },
-        "poml.languageModel.model": {
+        "ipm.languageModel.model": {
           "type": "string",
           "description": "Language Model Name (or Deployment Name)",
           "default": "gpt-4o",
           "markdownDescription": "The name of language model to use. It can be the deployment name for Azure OpenAI, or the model code name for Anthropic and Google."
         },
-        "poml.languageModel.temperature": {
+        "ipm.languageModel.temperature": {
           "type": "number",
           "description": "Language Model Sampling Temperature",
           "default": 0.5,
@@ -274,67 +274,67 @@
           "minimum": 0,
           "maximum": 2
         },
-        "poml.languageModel.maxTokens": {
+        "ipm.languageModel.maxTokens": {
           "type": "number",
           "description": "Language Model Maximum Completion Tokens",
           "default": 0,
           "markdownDescription": "The maximum number of completion tokens. Use 0 for unlimited number of tokens."
         },
-        "poml.languageModel.apiKey": {
+        "ipm.languageModel.apiKey": {
           "type": "string",
           "description": "Language Model API Key",
           "default": "",
           "markdownDescription": "The API token for the language model provider."
         },
-        "poml.languageModel.apiUrl": {
+        "ipm.languageModel.apiUrl": {
           "type": "string",
           "description": "Language Model API URL",
           "default": "",
           "markdownDescription": "The API endpoint for the language model provider. When using Azure OpenAI, this should be the endpoint of the deployment, e.g., `https://westeurope.api.cognitive.microsoft.com/`. Or it can be `https://api.example.com/v2/` for OpenAI-like providers."
         },
-        "poml.languageModel.apiVersion": {
+        "ipm.languageModel.apiVersion": {
           "type": "string",
           "description": "Language Model API Version",
           "default": "",
           "markdownDescription": "The API version for the language model provider (mostly used for OpenAI and Azure OpenAI)."
         },
-        "poml.telemetry.connection": {
+        "ipm.telemetry.connection": {
           "type": "string",
           "default": "",
           "markdownDescription": "(Development setting) Telemetry Connection String"
         },
-        "poml.scrollPreviewWithEditor": {
+        "ipm.scrollPreviewWithEditor": {
           "type": "boolean",
           "default": true,
-          "description": "(Planned) Double click in the POML preview to switch to the editor.",
+          "description": "(Planned) Double click in the IPM preview to switch to the editor.",
           "scope": "resource"
         },
-        "poml.markEditorSelection": {
+        "ipm.markEditorSelection": {
           "type": "boolean",
           "default": true,
-          "description": "(Planned) Mark the current editor selection in the POML preview.",
+          "description": "(Planned) Mark the current editor selection in the IPM preview.",
           "scope": "resource"
         },
-        "poml.scrollEditorWithPreview": {
+        "ipm.scrollEditorWithPreview": {
           "type": "boolean",
           "default": true,
-          "description": "(Planned) When a POML preview is scrolled, update the view of the editor.",
+          "description": "(Planned) When an IPM preview is scrolled, update the view of the editor.",
           "scope": "resource"
         },
-        "poml.doubleClickToSwitchToEditor": {
+        "ipm.doubleClickToSwitchToEditor": {
           "type": "boolean",
           "default": true,
-          "description": "(Planned) When a POML editor is scrolled, update the view of the preview.",
+          "description": "(Planned) When an IPM editor is scrolled, update the view of the preview.",
           "scope": "resource"
         },
-        "poml.trace": {
+        "ipm.trace": {
           "type": "string",
           "enum": [
             "off",
             "verbose"
           ],
           "default": "off",
-          "description": "Enable/disable tracing of the POML extension.",
+          "description": "Enable/disable tracing of the IPM extension.",
           "scope": "window"
         }
       }

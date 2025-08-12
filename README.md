@@ -1,10 +1,10 @@
-# POML: Prompt Orchestration Markup Language
+# IPM: Imoogle Prompt Markup
 
-**POML (Prompt Orchestration Markup Language)** is a novel markup language designed to bring structure, maintainability, and versatility to advanced prompt engineering for Large Language Models (LLMs). It addresses common challenges in prompt development, such as lack of structure, complex data integration, format sensitivity, and inadequate tooling. POML provides a systematic way to organize prompt components, integrate diverse data types seamlessly, and manage presentation variations, empowering developers to create more sophisticated and reliable LLM applications.
+**IPM (Imoogle Prompt Markup)** is a novel markup language designed to bring structure, maintainability, and versatility to advanced prompt engineering for Large Language Models (LLMs). It addresses common challenges in prompt development, such as lack of structure, complex data integration, format sensitivity, and inadequate tooling. IPM provides a systematic way to organize prompt components, integrate diverse data types seamlessly, and manage presentation variations, empowering developers to create more sophisticated and reliable LLM applications.
 
 ## Demo Video
 
-[![The 5-minute guide to POML](https://i3.ytimg.com/vi/b9WDcFsKixo/maxresdefault.jpg)](https://youtu.be/b9WDcFsKixo)
+[![The 5-minute guide to IPM](https://i3.ytimg.com/vi/b9WDcFsKixo/maxresdefault.jpg)](https://youtu.be/b9WDcFsKixo)
 
 ## Key Features
 
@@ -18,10 +18,10 @@
 
 ## Quick Start
 
-Here's a very simple POML example. Please put it in a file named `example.poml`. Make sure it resides in the same directory as the `photosynthesis_diagram.png` image file.
+Here's a very simple IPM example. Please put it in a file named `example.ipm`. Make sure it resides in the same directory as the `photosynthesis_diagram.png` image file.
 
 ```xml
-<poml>
+<ipm>
   <role>You are a patient teacher explaining concepts to a 10-year-old.</role>
   <task>Explain the concept of photosynthesis using the provided image as a reference.</task>
 
@@ -31,48 +31,48 @@ Here's a very simple POML example. Please put it in a file named `example.poml`.
     Keep the explanation simple, engaging, and under 100 words.
     Start with "Hey there, future scientist!".
   </output-format>
-</poml>
+</ipm>
 ```
 
-This example defines a role and task for the LLM, includes an image for context, and specifies the desired output format. With the POML toolkit, the prompt can be easily rendered with a flexible format, and tested with a vision LLM.
+This example defines a role and task for the LLM, includes an image for context, and specifies the desired output format. With the IPM toolkit, the prompt can be easily rendered with a flexible format, and tested with a vision LLM.
 
 ## Installation
 
 ### Visual Studio Code Extension
 
-Install from [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=poml-team.poml).
+Install from [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=imoogle-team.ipm).
 
-You can also install the extension manually by downloading the `.vsix` file from our [GitHub releases page](https://github.com/microsoft/poml/releases) and installing it in VS Code via the Extensions view.
+You can also install the extension manually by downloading the `.vsix` file from our [GitHub releases page](https://github.com/imoogle/ipm/releases) and installing it in VS Code via the Extensions view.
 
-Before testing prompts with the POML toolkit, make sure you have configured your preferred LLM model, API key, and endpoint. If these are not set, prompt testing will not work.
+Before testing prompts with the IPM toolkit, make sure you have configured your preferred LLM model, API key, and endpoint. If these are not set, prompt testing will not work.
 
 **To configure in Visual Studio Code:**
-- Open the extension settings (open "Settings" and search for "POML").
-- Set your model provider (e.g., OpenAI, Azure, Google), API key, and endpoint URL in the POML section.
+- Open the extension settings (open "Settings" and search for "IPM").
+- Set your model provider (e.g., OpenAI, Azure, Google), API key, and endpoint URL in the IPM section.
 - Alternatively, you can add these settings directly to your `settings.json` file.
 
 ### Node.js (via npm)
 
 ```bash
-npm install pomljs
+npm install ipmjs
 ```
 
 ### Python (via pip)
 
 ```bash
-pip install poml
+pip install ipm
 ```
 
 For development or local installation, you might use `pip install -e .` from a cloned repository.
 
 ## Documentation
 
-For detailed information on POML syntax, components, styling, templating, SDKs, and the VS Code extension, please refer to our [documentation](docs).
+For detailed information on IPM syntax, components, styling, templating, SDKs, and the VS Code extension, please refer to our [documentation](docs).
 
 ## Learn More
 
-* **Watch our Demo Video on YouTube:** [POML Introduction & Demo](https://youtu.be/b9WDcFsKixo)
-* **Read the Research Paper (coming soon):** For an in-depth understanding of POML's design, implementation, and evaluation, check out our paper: [Paper link TBD](TBD).
+* **Watch our Demo Video on YouTube:** [IPM Introduction & Demo](https://youtu.be/b9WDcFsKixo)
+* **Read the Research Paper (coming soon):** For an in-depth understanding of IPM's design, implementation, and evaluation, check out our paper: [Paper link TBD](TBD).
 
 ## Contributing
 

@@ -7,7 +7,7 @@ module.exports = [
     name: 'extension',
     mode: 'production',
     target: 'node',
-    entry: './packages/poml-vscode/extension.ts',
+    entry: './packages/ipm-vscode/extension.ts',
     output: {
       path: path.resolve(__dirname, 'dist'),
       filename: 'extension.js',
@@ -19,8 +19,8 @@ module.exports = [
     resolve: {
       extensions: ['.ts', '.tsx', '.js'],
       alias: {
-        'poml': path.resolve(__dirname, 'packages/poml'),
-        'poml-vscode': path.resolve(__dirname, 'packages/poml-vscode')
+        'ipm': path.resolve(__dirname, 'packages/ipm'),
+        'ipm-vscode': path.resolve(__dirname, 'packages/ipm-vscode')
       }
     },
     module: {
@@ -52,7 +52,7 @@ module.exports = [
     name: 'server',
     mode: 'production',
     target: 'node',
-    entry: './packages/poml-vscode/lsp/server.ts',
+    entry: './packages/ipm-vscode/lsp/server.ts',
     output: {
       path: path.resolve(__dirname, 'dist'),
       filename: 'server.js',
@@ -68,8 +68,8 @@ module.exports = [
     resolve: {
       extensions: ['.ts', '.tsx', '.js'],
       alias: {
-        'poml': path.resolve(__dirname, 'packages/poml'),
-        'poml-vscode': path.resolve(__dirname, 'packages/poml-vscode')
+        'ipm': path.resolve(__dirname, 'packages/ipm'),
+        'ipm-vscode': path.resolve(__dirname, 'packages/ipm-vscode')
       }
     },
     module: {

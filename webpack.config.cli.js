@@ -4,7 +4,7 @@ const CopyPlugin = require('copy-webpack-plugin');
 
 const vscodeignorePath = path.resolve(__dirname, '.vscodeignore');
 // The destination for our new node_modules folder
-const outputNodeModulesPath = path.resolve(__dirname, 'python', 'poml', 'node_modules');
+const outputNodeModulesPath = path.resolve(__dirname, 'python', 'ipm', 'node_modules');
 // The source of all node_modules
 const sourceNodeModulesPath = path.resolve(__dirname, 'node_modules');
 
@@ -55,7 +55,7 @@ try {
 module.exports = {
   mode: 'development',
   entry: {
-    cli: './packages/poml/cli.ts'
+    cli: './packages/ipm/cli.ts'
   },
   module: {
     rules: [
@@ -74,7 +74,7 @@ module.exports = {
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
     alias: {
-      poml: path.resolve(__dirname, 'packages/poml'),
+      ipm: path.resolve(__dirname, 'packages/ipm'),
     }
   },
   externals: {
@@ -87,6 +87,6 @@ module.exports = {
   target: 'node',
   output: {
     filename: '[name].js',
-    path: path.resolve(__dirname, 'python', 'poml', 'js')
+    path: path.resolve(__dirname, 'python', 'ipm', 'js')
   }
 };

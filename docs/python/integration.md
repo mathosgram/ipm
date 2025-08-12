@@ -1,9 +1,9 @@
-# POML Integrations
+# IPM Integrations
 
-::: poml.integration.agentops
+::: ipm.integration.agentops
 
-::: poml.integration.langchain
+::: ipm.integration.langchain
 
-::: poml.integration.mlflow
+::: ipm.integration.mlflow
 
-::: poml.integration.weave
+::: ipm.integration.weave

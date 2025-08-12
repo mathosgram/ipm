@@ -16,10 +16,14 @@
     // "noFallthroughCasesInSwitch": true, /* Report errors for fallthrough cases in switch statement. */
     // "noUnusedParameters": true,  /* Report errors on unused parameters. */
     "paths": {
-      "poml": ["packages/poml"],
-      "poml/*": ["packages/poml/*"],
-      "poml-vscode": ["packages/poml-vscode"],
-      "poml-vscode/*": ["packages/poml-vscode/*"]
+      "ipm": ["packages/ipm"],
+      "ipm/*": ["packages/ipm/*"],
+      "ipm-vscode": ["packages/ipm-vscode"],
+      "ipm-vscode/*": ["packages/ipm-vscode/*"],
+      "ipm-build": ["packages/ipm-build"],
+      "ipm-build/*": ["packages/ipm-build/*"],
+      "ipm-vscode-webview": ["packages/ipm-vscode-webview"],
+      "ipm-vscode-webview/*": ["packages/ipm-vscode-webview/*"]
     },
     "plugins": [
       { "transform": "typescript-transform-paths" }

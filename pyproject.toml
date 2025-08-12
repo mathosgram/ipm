@@ -1,7 +1,7 @@
 [project]
-name = "poml"
+name = "ipm"
 version = "0.0.7"
-description = "Prompt Orchestration Markup Language"
+description = "Imoogle Prompt Markup"
 readme = "README.md"
 requires-python = ">=3.9"
 license = {file = "LICENSE"}
@@ -27,18 +27,18 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["python/poml"]
+packages = ["python/ipm"]
 include = [
   # Include the bundled CLI file
-  "/python/poml/js/cli.js",
+  "/python/ipm/js/cli.js",
 ]
 
 # Use the 'force-include' table to explicitly add node_modules, bypassing the default excludes.
 [tool.hatch.build.targets.wheel.force-include]
 # This line tells hatch:
-# 1. Source: Find the directory at 'python/poml/node_modules' in your project.
-# 2. Destination: Place its contents at the path 'poml/node_modules' inside the built wheel.
-"python/poml/node_modules" = "/poml/node_modules"
+# 1. Source: Find the directory at 'python/ipm/node_modules' in your project.
+# 2. Destination: Place its contents at the path 'ipm/node_modules' inside the built wheel.
+"python/ipm/node_modules" = "/ipm/node_modules"
 
 [project.scripts]
-poml-cli = "poml.cli:entrypoint"
+ipm-cli = "ipm.cli:entrypoint"

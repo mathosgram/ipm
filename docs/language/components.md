@@ -299,32 +299,32 @@ The headers within the section will be automatically adjusted to a lower level.
 
 ### Text
 
-Text (`<text>`, `<poml>`) is a wrapper for any contents.
+Text (`<text>`, `<ipm>`) is a wrapper for any contents.
 By default, it uses `markdown` syntax and writes the contents within it directly to the output.
 When used with "markup" syntaxes, it renders a standalone section preceded and followed by one blank line.
 It's mostly used in the root element of a prompt, but it should also work in any other places.
 This component will be automatically added as a wrapping root element if it's not provided:
-1. If the first element is pure text contents, `<poml syntax="text">` will be added.
-2. If the first element is a POML component, `<poml syntax="markdown">` will be added.
+1. If the first element is pure text contents, `<ipm syntax="text">` will be added.
+2. If the first element is a IPM component, `<ipm syntax="markdown">` will be added.
 
 #### Usages
 
 ```xml
-<poml syntax="text">
+<ipm syntax="text">
 Contents of the whole prompt.
 
 1. Your customized list.
-2. You don't need to know anything about POML.
-</poml>
+2. You don't need to know anything about IPM.
+</ipm>
 ```
 
 To render the whole prompt in markdown syntax with a "human" speaker:
 
 ```xml
-<poml syntax="markdown" speaker="human">
+<ipm syntax="markdown" speaker="human">
   <p>You are a helpful assistant.</p>
   <p>What is the capital of France?</p>
-</poml>
+</ipm>
 ```
 
 #### Parameters
@@ -989,7 +989,7 @@ Extract only specific content using a selector:
 <webpage url="https://example.com" selector="main article" />
 ```
 
-Convert HTML to structured POML components:
+Convert HTML to structured IPM components:
 ```xml
 <webpage url="https://example.com" extractText="false" />
 ```
@@ -1000,7 +1000,7 @@ Convert HTML to structured POML components:
 - **src**: Local file path to an HTML file to display.
 - **buffer**: Buffer. HTML content as string or buffer.
 - **base64**: Base64 encoded HTML content.
-- **extractText**: Boolean. Whether to extract plain text content (true) or convert HTML to structured POML (false). Default is false.
+- **extractText**: Boolean. Whether to extract plain text content (true) or convert HTML to structured IPM (false). Default is false.
 - **selector**: CSS selector to extract specific content from the page (e.g., "article", ".content", "#main"). Default is "body".
 - **syntax**: Can be one of: markdown, html, json, yaml, xml, text. The syntax of the content.
 - **className**: A class name for quickly styling the current block with stylesheets.

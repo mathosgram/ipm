@@ -4,7 +4,7 @@ const CopyPlugin = require('copy-webpack-plugin');
 module.exports = {
   mode: 'development',
   entry: {
-    index: './packages/poml-vscode-webview/index.ts'
+    index: './packages/ipm-vscode-webview/index.ts'
   },
   module: {
     rules: [

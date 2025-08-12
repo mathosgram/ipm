@@ -1,7 +1,7 @@
-site_name: POML Documentation
-site_url: https://microsoft.github.io/poml
-repo_url: https://github.com/microsoft/poml
-repo_name: microsoft/poml
+site_name: IPM Documentation
+site_url: https://imoogle.github.io/ipm
+repo_url: https://github.com/imoogle/ipm
+repo_name: imoogle/ipm
 edit_uri: edit/main/docs/
 
 
