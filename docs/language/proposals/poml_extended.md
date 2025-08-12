@@ -1,43 +1,43 @@
-# Extended POML File Format Design Specification
+# Extended IPM File Format Design Specification
 
 > Status: Under implementation
 
 ## Overview
 
-This document describes the design for an extended POML file format that supports mixed content files - files that can contain both pure text (e.g., Markdown) and POML markup elements seamlessly integrated together.
+This document describes the design for an extended IPM file format that supports mixed content files - files that can contain both pure text (e.g., Markdown) and IPM markup elements seamlessly integrated together.
 
 ## Current Limitations
 
-The current POML implementation requires files to be fully enclosed within `<poml>...</poml>` tags. Even though the outer level `<poml>...</poml>` can be optional, the markup file is always parsed with one single pass of XML parser. This creates friction when users want to:
+The current IPM implementation requires files to be fully enclosed within `<ipm>...</ipm>` tags. Even though the outer level `<ipm>...</ipm>` can be optional, the markup file is always parsed with one single pass of XML parser. This creates friction when users want to:
 
-1. Write primarily text-based documents (like Markdown or Jinja) with occasional POML components
+1. Write primarily text-based documents (like Markdown or Jinja) with occasional IPM components
 2. Usually need to escape characters like `<` and `>` in text content
-3. Gradually migrate existing text files to use POML features
+3. Gradually migrate existing text files to use IPM features
 
 ## Design Goals
 
-1. **Backward Compatibility**: Most of existing POML files should continue to work without changes
-2. **Flexibility**: Support pure text files with embedded POML elements
-3. **Seamless Integration**: Allow switching between text and POML modes within a single file
-<!-- 4. **Component Discovery**: Automatically detect POML elements from `componentDocs.json` -->
+1. **Backward Compatibility**: Most of existing IPM files should continue to work without changes
+2. **Flexibility**: Support pure text files with embedded IPM elements
+3. **Seamless Integration**: Allow switching between text and IPM modes within a single file
+<!-- 4. **Component Discovery**: Automatically detect IPM elements from `componentDocs.json` -->
 
 ## File Format Specification
 
-### Extended POML Files
+### Extended IPM Files
 
-Extended POML files can contain:
+Extended IPM files can contain:
 
 1. **Pure Text Content**: Regular text content (Markdown, plain text, etc.)
-2. **POML Element Pairs**: Any element pair defined in `componentDocs.json` (e.g., `<poml>...</poml>`, `<p>...</p>`, `<task>...</task>`)
-3. **Mixed Content**: Combination of pure text and POML elements
+2. **IPM Element Pairs**: Any element pair defined in `componentDocs.json` (e.g., `<ipm>...</ipm>`, `<p>...</p>`, `<task>...</task>`)
+3. **Mixed Content**: Combination of pure text and IPM elements
 
 ### Element Detection
 
-The system will assume the whole file is a pure text file and detects certain parts as POML elements based on the following:
+The system will assume the whole file is a pure text file and detects certain parts as IPM elements based on the following:
 
-1. Loading component definitions from `componentDocs.json` and extracting valid POML component names and their aliases.
+1. Loading component definitions from `componentDocs.json` and extracting valid IPM component names and their aliases.
 2. Scanning for opening tags that match these components, and scanning until the corresponding closing tag is found.
-3. If a special tag `<text>...</text>` is found within a POML segment, it will be treated as pure text content and processed following the rules above (step 1 and 2).
+3. If a special tag `<text>...</text>` is found within a IPM segment, it will be treated as pure text content and processed following the rules above (step 1 and 2).
 
 An example is shown below:
 
@@ -73,7 +73,7 @@ The analysis shows...
 #### Example 2
 
 ```xml
-<poml>
+<ipm>
   <task>Process the following data</task>
   <text>
     This is **markdown** content that will be processed as pure text.
@@ -82,23 +82,23 @@ The analysis shows...
     - Item 2
 
     {{ VARIABLES_WILL_ALSO_SHOWN_AS_IS }}
-    <cp caption="Nested POML">This is a nested POML component that will be processed as POML.</cp>
+    <cp caption="Nested IPM">This is a nested IPM component that will be processed as IPM.</cp>
 
-    No POML processing happens here.
+    No IPM processing happens here.
   </text>
   <hint>Remember to check the format</hint>
-</poml>
+</ipm>
 
 There can be some intervening text here as well.
 
-<poml>
-  <p>You can add another POML segment here: {{variable_will_be_substituted}}</p>
-</poml>
+<ipm>
+  <p>You can add another IPM segment here: {{variable_will_be_substituted}}</p>
+</ipm>
 
-<p>POML elements do not necessarily reside in a <text><poml> (the <poml> here is processed as is.)</text> element.</p>
+<p>IPM elements do not necessarily reside in a <text><ipm> (the <ipm> here is processed as is.)</text> element.</p>
 ```
 
-**Escaping Note**: To directly show a POML tag in the text, users can use a `<text>` tag to wrap the content, as shown in the example above. If they want to escape a pair such as `<poml>...</poml>`, they can escape the opening tag and closing tag respectively, such as `<text><poml></text>...<text></poml></text>`.
+**Escaping Note**: To directly show a IPM tag in the text, users can use a `<text>` tag to wrap the content, as shown in the example above. If they want to escape a pair such as `<ipm>...</ipm>`, they can escape the opening tag and closing tag respectively, such as `<text><ipm></text>...<text></ipm></text>`.
 
 ### File-level Metadata
 
@@ -113,32 +113,32 @@ The core of the new architecture is a three-pass process: Segmentation, Metadata
 
 #### I. Segmentation Pass
 
-This initial pass is a crucial preprocessing step that scans the raw file content and partitions it into a hierarchical tree of segments. It does **not** parse the full XML structure of POML blocks; it only identifies their boundaries.
+This initial pass is a crucial preprocessing step that scans the raw file content and partitions it into a hierarchical tree of segments. It does **not** parse the full XML structure of IPM blocks; it only identifies their boundaries.
 
-* **Objective**: To classify every part of the file as `META`, `POML`, or `TEXT` and build a nested structure.
+* **Objective**: To classify every part of the file as `META`, `IPM`, or `TEXT` and build a nested structure.
 * **Algorithm**:
-  1. Load all valid POML component tag names (including aliases) from `componentDocs.json`. This set of tags will be used for detection.
-  2. Initialize the root of the segment tree as a single, top-level `TEXT` segment spanning the entire file, unless the root segment is a single `<poml>...</poml>` block spanning the whole file (in which case it will be treated as a `POML` segment).
+  1. Load all valid IPM component tag names (including aliases) from `componentDocs.json`. This set of tags will be used for detection.
+  2. Initialize the root of the segment tree as a single, top-level `TEXT` segment spanning the entire file, unless the root segment is a single `<ipm>...</ipm>` block spanning the whole file (in which case it will be treated as a `IPM` segment).
   3. Use a stack-based algorithm to scan the text.
-    * When an opening tag (e.g., `<task>`) that matches a known POML component is found, push its name and start position onto the stack. This marks the beginning of a potential `POML` segment.
-    * When a closing tag (e.g., `</task>`) is found that matches the tag at the top of the stack, pop the stack. This marks a complete `POML` segment. This new segment is added as a child to the current parent segment in the tree.
-    * The special `<text>` tag is handled recursively. If a `<text>` tag is found *inside* a `POML` segment, the scanner will treat its content as a nested `TEXT` segment. This `TEXT` segment can, in turn, contain more `POML` children.
-    * Any content not enclosed within identified `POML` tags remains part of its parent `TEXT` segment.
+    * When an opening tag (e.g., `<task>`) that matches a known IPM component is found, push its name and start position onto the stack. This marks the beginning of a potential `IPM` segment.
+    * When a closing tag (e.g., `</task>`) is found that matches the tag at the top of the stack, pop the stack. This marks a complete `IPM` segment. This new segment is added as a child to the current parent segment in the tree.
+    * The special `<text>` tag is handled recursively. If a `<text>` tag is found *inside* a `IPM` segment, the scanner will treat its content as a nested `TEXT` segment. This `TEXT` segment can, in turn, contain more `IPM` children.
+    * Any content not enclosed within identified `IPM` tags remains part of its parent `TEXT` segment.
   4. `<meta>` tags are treated specially. They are identified and parsed into `META` segments at any level but are logically hoisted and processed first. They should not have children.
-* **Output**: A `Segment` tree. For backward compatibility, if the root segment is a single `<poml>...</poml>` block spanning the whole file, the system can revert to the original, simpler parsing model.
+* **Output**: A `Segment` tree. For backward compatibility, if the root segment is a single `<ipm>...</ipm>` block spanning the whole file, the system can revert to the original, simpler parsing model.
 
 **`Segment` Interface**: The `children` property is key to representing the nested structure of mixed-content files.
 
 ```typescript
 interface Segment {
   id: string;                      // Unique ID for caching and React keys
-  kind: 'META' | 'TEXT' | 'POML';
+  kind: 'META' | 'TEXT' | 'IPM';
   start: number;
   end: number;
   content: string;                 // The raw string content of the segment
   parent?: Segment;                 // Reference to the parent segment
-  children: Segment[];             // Nested segments (e.g., a POML block within text)
-  tagName?: string;                 // For POML segments, the name of the root tag (e.g., 'task')
+  children: Segment[];             // Nested segments (e.g., a IPM block within text)
+  tagName?: string;                 // For IPM segments, the name of the root tag (e.g., 'task')
 }
 ```
 
@@ -162,7 +162,7 @@ interface PomlContext {
 }
 ```
 
-#### III. Text/POML Dispatching (Recursive Rendering)
+#### III. Text/IPM Dispatching (Recursive Rendering)
 
 Rendering starts at the root of the segment tree and proceeds recursively. A controller dispatches segments to the appropriate reader.
 
@@ -171,13 +171,13 @@ Rendering starts at the root of the segment tree and proceeds recursively. A con
   * Currently we directly render the pure-text contents as a single React element. In future, we can:
     * Renders the text content, potentially using a Markdown processor.
     * Performs variable substitutions (`{{...}}`) using the `variables` from `PomlContext`. The logic from `handleText` in the original `PomlFile` should be extracted into a shared utility for this.
-  * Iterates through its `children` segments. For each child `POML` segment, it calls the `PomlReader`.
+  * Iterates through its `children` segments. For each child `IPM` segment, it calls the `PomlReader`.
 
-* **`PomlReader`**: Handles `POML` segments.
+* **`PomlReader`**: Handles `IPM` segments.
 
   * **Pre-processing**: Before parsing, it replaces any direct child `<text>` regions with a self-closing placeholder tag containing a unique ID: `<text ref="TEXT_ID_123" />`. The original content of the `<text>` segment is stored in `context.texts`. This ensures the XML parser inside `PomlFile` doesn't fail on non-XML content (like Markdown).
   * **Delegation**: Instantiates a modified `PomlFile` class with the processed segment content and the shared `PomlContext`.
-  * **Rendering**: Calls the `pomlFile.react(context)` method to render the segment.
+  * **Rendering**: Calls the `ipmFile.react(context)` method to render the segment.
 
 * **`IntelliSense Layer`**: The segment tree makes it easy to provide context-aware IntelliSense. By checking the `kind` of the segment at the cursor's offset, the request can be routed to the correct provider—either the `PomlReader`'s XML-aware completion logic or a simpler text/variable completion provider for `TEXT` segments.
 
@@ -193,18 +193,18 @@ interface Reader {
 
 ### Implementation & `PomlFile` Refactoring
 
-To achieve this design, the existing `PomlFile` class needs significant refactoring. Its role changes from a file-level controller to a specialized parser for `POML` segments.
+To achieve this design, the existing `PomlFile` class needs significant refactoring. Its role changes from a file-level controller to a specialized parser for `IPM` segments.
 
 #### **Key Modifications to `PomlFile`**
 
 1. **Constructor (`new PomlFile`)**:
 
-  * **Remove Auto-Wrapping**: The `autoAddPoml` logic must be **removed**. The `PomlReader` will only pass it well-formed XML content corresponding to a single `POML` segment. The constructor will now assume the input `text` is a valid XML string.
+  * **Remove Auto-Wrapping**: The `autoAddPoml` logic must be **removed**. The `PomlReader` will only pass it well-formed XML content corresponding to a single `IPM` segment. The constructor will now assume the input `text` is a valid XML string.
   * **Receive Context**: The constructor should accept the `PomlContext` object to access shared state.
 
 2. **State Management (`handleLet`)**:
 
-  * The `<let>` tag's implementation must be modified to read from and write to the **shared `PomlContext.variables` object**, not a local context. This ensures that a variable defined in one POML block is available to subsequent POML blocks in the same file.
+  * The `<let>` tag's implementation must be modified to read from and write to the **shared `PomlContext.variables` object**, not a local context. This ensures that a variable defined in one IPM block is available to subsequent IPM blocks in the same file.
 
 3. **Handling `<include>`**:
 

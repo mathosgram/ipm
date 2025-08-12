@@ -4,17 +4,17 @@ This documentation is auto-generated from the TypeScript source code using TypeD
 
 ## Installation
 
-To use the POML TypeScript API, install the package via npm:
+To use the IPM TypeScript API, install the package via npm:
 
 ```bash
-npm install pomljs
+npm install ipmjs
 ```
 
 ## Quick Start
 
 ```tsx
-import { Paragraph, Image } from 'poml/essentials';
-import { read, write } from 'poml';
+import { Paragraph, Image } from 'ipm/essentials';
+import { read, write } from 'ipm';
 const prompt = <Paragraph>
   Hello, world! Here is an image:
   <Image src="photo.jpg" alt="A beautiful scenery" />

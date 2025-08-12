@@ -1,14 +1,14 @@
-# POML Python SDK
+# IPM Python SDK
 
-This documentation provides an overview of the POML Python SDK, which allows you to work with POML files and components in your Python projects.
+This documentation provides an overview of the IPM Python SDK, which allows you to work with IPM files and components in your Python projects.
 
 ## Installation
 
 ```bash
-pip install poml
+pip install ipm
 ```
 
 ## References
 
-- [POML Core Reference](./core.md): Detailed reference for the core POML components and utilities.
-- [POML Integration](./integration.md): Reference on how to integrate POML with your Python applications.
+- [IPM Core Reference](./core.md): Detailed reference for the core IPM components and utilities.
+- [IPM Integration](./integration.md): Reference on how to integrate IPM with your Python applications.

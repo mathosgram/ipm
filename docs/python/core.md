@@ -1,5 +1,5 @@
-# Python POML Core Reference
+# Python IPM Core Reference
 
-::: poml
+::: ipm
 
-::: poml.prompt
+::: ipm.prompt
